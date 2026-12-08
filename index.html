@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mummys’ Store | Shop Home, Kitchen &amp; Festive Essentials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+
+  <!-- Top Announcement Bar -->
+  <div class="promo-bar">
+    Free Same-Day Local Delivery across Varanasi on orders above ₹499 &bull; Cash on Delivery &amp; UPI Available
+  </div>
+
+  <!-- Sticky E-Commerce Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark">Mummys’ Store</a>
+
+      <div class="search-box">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search masala boxes, glass jars, brass diyas, hampers..."
+          aria-label="Search products"
+        />
+      </div>
+
+      <div class="header-actions">
+        <a href="#catalog" class="header-link">Catalog</a>
+        <a href="#about" class="header-link">About</a>
+        <button class="cart-trigger" id="open-cart-btn" aria-label="Open shopping cart">
+          <span>Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Storefront Hero Banner -->
+    <section class="hero-banner">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill-badge">Bhelupur, Varanasi &bull; Direct Local Store</span>
+          <h1>Curated Kitchen, Home &amp; Festive Essentials Delivered Today.</h1>
+          <p class="hero-sub">
+            Browse quality-checked household staples, handloom home accents, and custom gift hampers. Add items to your cart and place your order in seconds.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-primary">Shop All Products</a>
+            <button type="button" class="btn btn-secondary" id="hero-cart-btn">View Your Cart</button>
+          </div>
+        </div>
+
+        <div class="hero-perks">
+          <div class="perk-card">
+            <strong>100% Quality Vetted</strong>
+            <span>Handpicked kitchenware, brass decor &amp; fresh gift packs</span>
+          </div>
+          <div class="perk-card">
+            <strong>Same-Day Varanasi Dispatch</strong>
+            <span>Fast delivery across Bhelupur, Lanka, Sigra &amp; nearby areas</span>
+          </div>
+          <div class="perk-card">
+            <strong>Pay on Delivery</strong>
+            <span>Zero advance required—pay via UPI or Cash at your doorstep</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog Section -->
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="toolbar">
+          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Product categories">
+            <button class="tab-btn active" data-category="all">All Products</button>
+            <button class="tab-btn" data-category="kitchen">Kitchen &amp; Pantry</button>
+            <button class="tab-btn" data-category="home">Home &amp; Living</button>
+            <button class="tab-btn" data-category="gifting">Festive Gifting</button>
+          </div>
+
+          <div class="sort-wrap">
+            <label for="sort-select">Sort by:</label>
+            <select id="sort-select">
+              <option value="featured">Featured</option>
+              <option value="low-high">Price: Low to High</option>
+              <option value="high-low">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="results-meta" id="results-meta">Showing 8 products</p>
+
+        <!-- Dynamic Product Grid Rendered by script.js -->
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- About & Store Info -->
+    <section id="about" class="info-section">
+      <div class="container info-grid">
+        <div>
+          <span class="section-tag">About Mummys’ Store</span>
+          <h2>Everyday Reliability, Local Varanasi Service</h2>
+          <p>
+            Mummys’ Store brings together dependable kitchen organizers, traditional Banarasi-inspired home decor, and custom festive hampers under one clean online catalog. Every order is packed personally and dispatched locally without marketplace delays.
+          </p>
+        </div>
+        <div class="store-box">
+          <h3>Store &amp; Delivery Details</h3>
+          <ul>
+            <li><strong>Location:</strong> Bhelupur, Varanasi, Uttar Pradesh 221010</li>
+            <li><strong>Hours:</strong> Mon – Sat, 10:00 AM – 8:30 PM</li>
+            <li><strong>Shipping:</strong> Free above ₹499 (₹40 flat fee below ₹499)</li>
+            <li><strong>Support:</strong> Instant WhatsApp &amp; phone confirmation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Mummys’ Store, Varanasi. All rights reserved.</p>
+      <a href="#top">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Slide-Out Cart Drawer & Backdrop -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <h2>Your Shopping Cart</h2>
+      <button class="close-btn" id="close-cart-btn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="shipping-meter" id="shipping-meter">
+      Add ₹499 more for <strong>FREE local delivery</strong>
+    </div>
+
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="drawer-footer" id="drawer-footer">
+      <div class="bill-row">
+        <span>Item Subtotal</span>
+        <span id="subtotal-amount">₹0</span>
+      </div>
+      <div class="bill-row">
+        <span>Local Delivery</span>
+        <span id="delivery-amount">₹0</span>
+      </div>
+      <div class="bill-row bill-total">
+        <span>Total Payable</span>
+        <span id="total-amount">₹0</span>
+      </div>
+      <button class="btn btn-primary btn-full" id="proceed-checkout-btn">Proceed to Checkout &rarr;</button>
+    </div>
+  </aside>
+
+  <!-- Checkout & Order Receipt Modal -->
+  <div class="modal-backdrop" id="
