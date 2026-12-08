@@ -3,166 +3,225 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mummys’ Store | Shop Home, Kitchen &amp; Festive Essentials</title>
+  <title>Mummys’ Store | Online Shopping for Kitchen, Home &amp; Festive Essentials</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body id="top">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f1f3f6;
+      --surface: #ffffff;
+      --nav-bg: #1c1917;
+      --primary: #b45309;
+      --primary-hover: #92400e;
+      --accent-orange: #ea580c;
+      --green: #15803d;
+      --text-dark: #111827;
+      --text-body: #374151;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
 
-  <!-- Top Announcement Bar -->
-  <div class="promo-bar">
-    Free Same-Day Local Delivery across Varanasi on orders above ₹499 &bull; Cash on Delivery &amp; UPI Available
-  </div>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  <!-- Sticky E-Commerce Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand-wordmark">Mummys’ Store</a>
+    html {
+      scroll-behavior: smooth;
+    }
 
-      <div class="search-box">
-        <input
-          type="search"
-          id="search-input"
-          placeholder="Search masala boxes, glass jars, brass diyas, hampers..."
-          aria-label="Search products"
-        />
-      </div>
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.5;
+    }
 
-      <div class="header-actions">
-        <a href="#catalog" class="header-link">Catalog</a>
-        <a href="#about" class="header-link">About</a>
-        <button class="cart-trigger" id="open-cart-btn" aria-label="Open shopping cart">
-          <span>Cart</span>
-          <span class="cart-badge" id="cart-count">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
+    a { text-decoration: none; color: inherit; }
+    button, input, select, textarea { font-family: inherit; }
 
-  <main>
-    <!-- Storefront Hero Banner -->
-    <section class="hero-banner">
-      <div class="container hero-grid">
-        <div>
-          <span class="pill-badge">Bhelupur, Varanasi &bull; Direct Local Store</span>
-          <h1>Curated Kitchen, Home &amp; Festive Essentials Delivered Today.</h1>
-          <p class="hero-sub">
-            Browse quality-checked household staples, handloom home accents, and custom gift hampers. Add items to your cart and place your order in seconds.
-          </p>
-          <div class="hero-cta-row">
-            <a href="#catalog" class="btn btn-primary">Shop All Products</a>
-            <button type="button" class="btn btn-secondary" id="hero-cart-btn">View Your Cart</button>
-          </div>
-        </div>
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-        <div class="hero-perks">
-          <div class="perk-card">
-            <strong>100% Quality Vetted</strong>
-            <span>Handpicked kitchenware, brass decor &amp; fresh gift packs</span>
-          </div>
-          <div class="perk-card">
-            <strong>Same-Day Varanasi Dispatch</strong>
-            <span>Fast delivery across Bhelupur, Lanka, Sigra &amp; nearby areas</span>
-          </div>
-          <div class="perk-card">
-            <strong>Pay on Delivery</strong>
-            <span>Zero advance required—pay via UPI or Cash at your doorstep</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    /* ================= TOP HEADER (FLIPKART / AMAZON SCALE) ================= */
+    .top-strip {
+      background-color: #292524;
+      color: #fde68a;
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 6px 16px;
+      font-weight: 500;
+    }
 
-    <!-- Product Catalog Section -->
-    <section id="catalog" class="catalog-section">
-      <div class="container">
-        <div class="toolbar">
-          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Product categories">
-            <button class="tab-btn active" data-category="all">All Products</button>
-            <button class="tab-btn" data-category="kitchen">Kitchen &amp; Pantry</button>
-            <button class="tab-btn" data-category="home">Home &amp; Living</button>
-            <button class="tab-btn" data-category="gifting">Festive Gifting</button>
-          </div>
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--nav-bg);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
 
-          <div class="sort-wrap">
-            <label for="sort-select">Sort by:</label>
-            <select id="sort-select">
-              <option value="featured">Featured</option>
-              <option value="low-high">Price: Low to High</option>
-              <option value="high-low">Price: High to Low</option>
-            </select>
-          </div>
-        </div>
+    .header-bar {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      height: 72px;
+    }
 
-        <p class="results-meta" id="results-meta">Showing 8 products</p>
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
 
-        <!-- Dynamic Product Grid Rendered by script.js -->
-        <div class="product-grid" id="product-grid"></div>
-      </div>
-    </section>
+    .brand-main {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
 
-    <!-- About & Store Info -->
-    <section id="about" class="info-section">
-      <div class="container info-grid">
-        <div>
-          <span class="section-tag">About Mummys’ Store</span>
-          <h2>Everyday Reliability, Local Varanasi Service</h2>
-          <p>
-            Mummys’ Store brings together dependable kitchen organizers, traditional Banarasi-inspired home decor, and custom festive hampers under one clean online catalog. Every order is packed personally and dispatched locally without marketplace delays.
-          </p>
-        </div>
-        <div class="store-box">
-          <h3>Store &amp; Delivery Details</h3>
-          <ul>
-            <li><strong>Location:</strong> Bhelupur, Varanasi, Uttar Pradesh 221010</li>
-            <li><strong>Hours:</strong> Mon – Sat, 10:00 AM – 8:30 PM</li>
-            <li><strong>Shipping:</strong> Free above ₹499 (₹40 flat fee below ₹499)</li>
-            <li><strong>Support:</strong> Instant WhatsApp &amp; phone confirmation</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
+    .brand-sub {
+      font-size: 0.72rem;
+      color: #fbbf24;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; 2026 Mummys’ Store, Varanasi. All rights reserved.</p>
-      <a href="#top">Back to Top &uarr;</a>
-    </div>
-  </footer>
+    .search-wrapper {
+      flex: 1;
+      display: flex;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 44px;
+    }
 
-  <!-- Slide-Out Cart Drawer & Backdrop -->
-  <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart">
-    <div class="drawer-header">
-      <h2>Your Shopping Cart</h2>
-      <button class="close-btn" id="close-cart-btn" aria-label="Close cart">&times;</button>
-    </div>
+    .search-wrapper input {
+      flex: 1;
+      border: none;
+      padding: 0 16px;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      outline: none;
+    }
 
-    <div class="shipping-meter" id="shipping-meter">
-      Add ₹499 more for <strong>FREE local delivery</strong>
-    </div>
+    .search-btn {
+      background-color: #f59e0b;
+      color: #1c1917;
+      border: none;
+      padding: 0 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-    <div class="cart-items" id="cart-items"></div>
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      white-space: nowrap;
+    }
 
-    <div class="drawer-footer" id="drawer-footer">
-      <div class="bill-row">
-        <span>Item Subtotal</span>
-        <span id="subtotal-amount">₹0</span>
-      </div>
-      <div class="bill-row">
-        <span>Local Delivery</span>
-        <span id="delivery-amount">₹0</span>
-      </div>
-      <div class="bill-row bill-total">
-        <span>Total Payable</span>
-        <span id="total-amount">₹0</span>
-      </div>
-      <button class="btn btn-primary btn-full" id="proceed-checkout-btn">Proceed to Checkout &rarr;</button>
-    </div>
-  </aside>
+    .nav-item {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #e7e5e4;
+      cursor: pointer;
+    }
 
-  <!-- Checkout & Order Receipt Modal -->
-  <div class="modal-backdrop" id="
+    .nav-item:hover {
+      color: #fbbf24;
+    }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--accent-orange);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cart-btn:hover {
+      background-color: #c2410c;
+    }
+
+    .cart-count {
+      background: #ffffff;
+      color: var(--accent-orange);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    /* ================= CATEGORY SUB-NAV BAR ================= */
+    .sub-nav {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+
+    .sub-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cat-btn {
+      background: #f3f4f6;
+      border: 1px solid transparent;
+      color: var(--text-dark);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn:hover {
+      background: #fef3c7;
+    }
+
+    .cat-btn.active {
+      background-color: var(--nav-bg);
+      color: #ffffff;
+    }
+
+    /* ================= FULL-WIDTH HERO BANNER ================= */
+    .hero-wrap {
+      padding: 20px 0 10px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(110deg, #7c2d12 0%, #b45309 55%, #d97706 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 40px 44px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap:
